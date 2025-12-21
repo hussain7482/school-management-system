@@ -1,0 +1,2 @@
+module SchoolAdmin::DashboardHelper
+end
