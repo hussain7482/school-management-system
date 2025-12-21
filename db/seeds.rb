@@ -7,3 +7,18 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+User.find_or_create_by!(email: "admin@test.com") do |u|
+    u.password = "password"
+    u.role = :admin
+  end
+  
+  User.find_or_create_by!(email: "school@test.com") do |u|
+    u.password = "password"
+    u.role = :school_admin
+  end
+  
+  User.find_or_create_by!(email: "student@test.com") do |u|
+    u.password = "password"
+    u.role = :student
+  end
+

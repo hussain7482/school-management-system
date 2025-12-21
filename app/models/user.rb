@@ -10,4 +10,5 @@ class User < ApplicationRecord
     school_admin: 1,
     student: 2
   }
+  belongs_to :school, optional: true
 end

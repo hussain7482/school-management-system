@@ -1,0 +1,15 @@
+<h1>New School</h1>
+
+<%= form_with model: [:admin, @school], local: true do |f| %>
+  <div>
+    <%= f.label :name %>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :address %>
+    <%= f.text_area :address %>
+  </div>
+
+  <%= f.submit "Create School" %>
+<% end %>

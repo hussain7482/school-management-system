@@ -1,0 +1,24 @@
+<h1>Schools</h1>
+
+<%= link_to "New School", new_admin_school_path %>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Address</th>
+    <th>Actions</th>
+  </tr>
+
+  <% @schools.each do |school| %>
+    <tr>
+      <td><%= school.name %></td>
+      <td><%= school.address %></td>
+      <td>
+        <%= link_to "Edit", edit_admin_school_path(school) %> |
+        <%= link_to "Delete", admin_school_path(school),
+              method: :delete,
+              data: { confirm: "Are you sure?" } %>
+      </td>
+    </tr>
+  <% end %>
+</table>
