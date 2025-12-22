@@ -1,7 +1,7 @@
 class SchoolAdmin::EnrollmentsController < ApplicationController
   before_action :authenticate_user!
   before_action :authorize_school_admin!
-  before_action :set_enrollment, only: [:approve, :deny]
+  before_action :set_enrollment, only: [ :approve, :deny ]
 
   def index
     # Show all pending enrollments for batches in this school

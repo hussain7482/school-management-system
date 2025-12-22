@@ -1,7 +1,7 @@
 class Student::EnrollmentsController < ApplicationController
   before_action :authenticate_user!
   before_action :authorize_student!
-  before_action :set_batch, only: [:create]
+  before_action :set_batch, only: [ :create ]
 
   def index
     @enrollments = current_user.enrollments.includes(:batch, batch: :course).order(created_at: :desc)

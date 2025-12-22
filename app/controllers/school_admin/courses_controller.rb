@@ -1,7 +1,7 @@
 class SchoolAdmin::CoursesController < ApplicationController
   before_action :authenticate_user!
   before_action :authorize_school_admin!
-  before_action :set_course, only: [:show, :edit, :update, :destroy]
+  before_action :set_course, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @courses = current_user.school.courses

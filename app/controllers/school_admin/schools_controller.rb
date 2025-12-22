@@ -28,4 +28,3 @@ class SchoolAdmin::SchoolsController < ApplicationController
     params.require(:school).permit(:name, :address)
   end
 end
-

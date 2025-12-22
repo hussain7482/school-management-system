@@ -37,4 +37,3 @@ class Admin::SchoolAdminsController < ApplicationController
     params.require(:user).permit(:email, :password, :password_confirmation)
   end
 end
-

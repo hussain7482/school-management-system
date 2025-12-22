@@ -2,7 +2,7 @@ class SchoolAdmin::BatchesController < ApplicationController
   before_action :authenticate_user!
   before_action :authorize_school_admin!
   before_action :set_course
-  before_action :set_batch, only: [:show, :edit, :update, :destroy, :add_student]
+  before_action :set_batch, only: [ :show, :edit, :update, :destroy, :add_student ]
 
   def index
     @batches = @course.batches
@@ -18,10 +18,10 @@ class SchoolAdmin::BatchesController < ApplicationController
   def add_student
     @batch = current_user.school.courses.find(params[:course_id]).batches.find(params[:id])
     student = current_user.school.students.find(params[:student_id])
-    
+
     enrollment = @batch.enrollments.find_or_initialize_by(student: student)
     enrollment.status = :approved
-    
+
     if enrollment.save
       redirect_to school_admin_course_batch_path(@batch.course, @batch), notice: "Student added to batch successfully"
     else
