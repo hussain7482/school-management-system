@@ -18,8 +18,8 @@
         <td><%= enrollment.batch.name %></td>
         <td><%= enrollment.created_at.strftime("%B %d, %Y") %></td>
         <td>
-          <%= link_to "Approve", approve_school_admin_enrollment_path(enrollment), method: :patch %> |
-          <%= link_to "Deny", deny_school_admin_enrollment_path(enrollment), method: :patch %>
+          <%= link_to "Approve", approve_school_admin_enrollment_path(enrollment), data: { turbo_method: :patch } %> |
+          <%= link_to "Deny", deny_school_admin_enrollment_path(enrollment), data: { turbo_method: :patch } %>
         </td>
       </tr>
     <% end %>
