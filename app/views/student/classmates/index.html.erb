@@ -1,0 +1,34 @@
+<h1>Classmates - <%= @batch.name %></h1>
+
+<p><strong>Course:</strong> <%= @batch.course.name %></p>
+<p><strong>Start Date:</strong> <%= @batch.start_date.strftime("%B %d, %Y") %></p>
+<p><strong>End Date:</strong> <%= @batch.end_date.strftime("%B %d, %Y") %></p>
+
+<hr>
+
+<h2>My Classmates</h2>
+
+<% if @classmates.any? %>
+  <table>
+    <tr>
+      <th>Student Email</th>
+      <th>Enrolled At</th>
+    </tr>
+    <% @classmates.each do |classmate| %>
+      <tr>
+        <td><%= classmate.email %></td>
+        <td>
+          <% enrollment = @enrollments.find { |e| e.student_id == classmate.id } %>
+          <%= enrollment&.updated_at&.strftime("%B %d, %Y") || "N/A" %>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+  
+  <p><strong>Total Classmates:</strong> <%= @classmates.count %></p>
+<% else %>
+  <p>You are the only student in this batch.</p>
+<% end %>
+
+<%= link_to "Back to Dashboard", student_dashboard_index_path %>
+

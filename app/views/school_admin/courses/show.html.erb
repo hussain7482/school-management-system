@@ -1,0 +1,36 @@
+<h1><%= @course.name %></h1>
+
+<p><strong>Description:</strong> <%= @course.description %></p>
+
+<h2>Batches</h2>
+
+<%= link_to "New Batch", new_school_admin_course_batch_path(@course) %>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Start Date</th>
+    <th>End Date</th>
+    <th>Students</th>
+    <th>Actions</th>
+  </tr>
+
+  <% @batches.each do |batch| %>
+    <tr>
+      <td><%= batch.name %></td>
+      <td><%= batch.start_date.strftime("%B %d, %Y") %></td>
+      <td><%= batch.end_date.strftime("%B %d, %Y") %></td>
+      <td><%= batch.enrollments.approved.count %></td>
+      <td>
+        <%= link_to "Show", school_admin_course_batch_path(@course, batch) %> |
+        <%= link_to "Edit", edit_school_admin_course_batch_path(@course, batch) %> |
+        <%= link_to "Delete", school_admin_course_batch_path(@course, batch),
+              method: :delete,
+              data: { confirm: "Are you sure?" } %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<%= link_to "Back to Courses", school_admin_courses_path %>
+

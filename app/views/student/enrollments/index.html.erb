@@ -1,0 +1,28 @@
+<h1>My Enrollments</h1>
+
+<table>
+  <tr>
+    <th>Course</th>
+    <th>Batch</th>
+    <th>Status</th>
+    <th>Requested At</th>
+    <th>Actions</th>
+  </tr>
+
+  <% @enrollments.each do |enrollment| %>
+    <tr>
+      <td><%= enrollment.batch.course.name %></td>
+      <td><%= enrollment.batch.name %></td>
+      <td><%= enrollment.status.capitalize %></td>
+      <td><%= enrollment.created_at.strftime("%B %d, %Y") %></td>
+      <td>
+        <% if enrollment.approved? %>
+          <%= link_to "View Classmates", student_classmates_path(batch_id: enrollment.batch.id) %>
+        <% end %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<%= link_to "Back to Dashboard", student_dashboard_index_path %>
+

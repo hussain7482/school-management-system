@@ -1,0 +1,22 @@
+<h1>School Admins</h1>
+
+<%= link_to "New School Admin", new_admin_school_admin_path %>
+
+<table>
+  <tr>
+    <th>Email</th>
+    <th>School</th>
+    <th>Created At</th>
+  </tr>
+
+  <% @school_admins.each do |admin| %>
+    <tr>
+      <td><%= admin.email %></td>
+      <td><%= admin.school&.name || "N/A" %></td>
+      <td><%= admin.created_at.strftime("%B %d, %Y") %></td>
+    </tr>
+  <% end %>
+</table>
+
+<%= link_to "Back to Dashboard", admin_dashboard_index_path %>
+

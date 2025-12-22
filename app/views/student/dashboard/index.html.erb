@@ -1,2 +1,40 @@
-<h1>Student::Dashboard#index</h1>
-<p>Find me in app/views/student/dashboard/index.html.erb</p>
+<h1>Student Dashboard</h1>
+
+<p>Welcome <strong><%= current_user.email %></strong></p>
+
+<hr>
+
+<div>
+  <h2>My Enrollments</h2>
+  <%= link_to "View All Enrollments", student_enrollments_path %>
+</div>
+
+<hr>
+
+<div>
+  <h2>Available Batches</h2>
+  <% if current_user.school %>
+    <% current_user.school.courses.each do |course| %>
+      <h3><%= course.name %></h3>
+      <ul>
+        <% course.batches.each do |batch| %>
+          <li>
+            <%= batch.name %> 
+            (<%= batch.start_date.strftime("%B %d, %Y") %> - <%= batch.end_date.strftime("%B %d, %Y") %>)
+            <% if current_user.approved_batches.include?(batch) %>
+              <strong>[Enrolled]</strong>
+              <%= link_to "View Classmates", student_classmates_path(batch_id: batch.id) %>
+            <% elsif current_user.enrollments.where(batch: batch).exists? %>
+              <% enrollment = current_user.enrollments.find_by(batch: batch) %>
+              <strong>[<%= enrollment.status.capitalize %>]</strong>
+            <% else %>
+              <%= button_to "Request Enrollment", student_enrollments_path, params: { batch_id: batch.id }, method: :post %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  <% else %>
+    <p>You are not assigned to a school.</p>
+  <% end %>
+</div>

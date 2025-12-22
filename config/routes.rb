@@ -1,14 +1,34 @@
 Rails.application.routes.draw do
   namespace :student do
     get "dashboard/index"
+    resources :enrollments, only: [:index, :create]
+    get "classmates/:batch_id", to: "classmates#index", as: :classmates
   end
+  
   namespace :school_admin do
     get "dashboard/index"
+    resource :school, only: [:edit, :update]
+    resources :courses do
+      resources :batches do
+        member do
+          post :add_student
+        end
+      end
+    end
+    resources :enrollments, only: [:index] do
+      member do
+        patch :approve
+        patch :deny
+      end
+    end
   end
+  
   namespace :admin do
     resources :schools
+    resources :school_admins, only: [:index, :new, :create]
     get "dashboard/index"
   end
+  
   devise_for :users, skip: [:registrations]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

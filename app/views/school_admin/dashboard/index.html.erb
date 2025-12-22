@@ -1,2 +1,27 @@
-<h1>SchoolAdmin::Dashboard#index</h1>
-<p>Find me in app/views/school_admin/dashboard/index.html.erb</p>
+<h1>School Admin Dashboard</h1>
+
+<p>Welcome <strong><%= current_user.email %></strong></p>
+<p>School: <strong><%= @school.name %></strong></p>
+
+<hr>
+
+<div>
+  <h2>Statistics</h2>
+  <ul>
+    <li>Courses: <strong><%= @courses_count %></strong></li>
+    <li>Batches: <strong><%= @batches_count %></strong></li>
+    <li>Students: <strong><%= @students_count %></strong></li>
+    <li>Pending Enrollments: <strong><%= @pending_enrollments_count %></strong></li>
+  </ul>
+</div>
+
+<hr>
+
+<div>
+  <h2>Quick Actions</h2>
+  <ul>
+    <li><%= link_to "Manage Courses", school_admin_courses_path %></li>
+    <li><%= link_to "Manage Enrollments", school_admin_enrollments_path %></li>
+    <li><%= link_to "Update School Information", edit_school_admin_school_path %></li>
+  </ul>
+</div>

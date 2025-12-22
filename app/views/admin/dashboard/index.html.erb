@@ -1,2 +1,12 @@
 <h1>Admin Dashboard</h1>
-<p>Welcome <%= current_user.email %></p>
+
+<p>Welcome <strong><%= current_user.email %></strong></p>
+
+<hr>
+
+<div>
+  <ul>
+    <li><%= link_to "Manage Schools", admin_schools_path %></li>
+    <li><%= link_to "Manage School Admins", admin_school_admins_path %></li>
+  </ul>
+</div>

@@ -1,0 +1,30 @@
+<h1>Courses</h1>
+
+<%= link_to "New Course", new_school_admin_course_path %>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Batches</th>
+    <th>Actions</th>
+  </tr>
+
+  <% @courses.each do |course| %>
+    <tr>
+      <td><%= course.name %></td>
+      <td><%= truncate(course.description, length: 50) %></td>
+      <td><%= course.batches.count %></td>
+      <td>
+        <%= link_to "Show", school_admin_course_path(course) %> |
+        <%= link_to "Edit", edit_school_admin_course_path(course) %> |
+        <%= link_to "Delete", school_admin_course_path(course),
+              method: :delete,
+              data: { confirm: "Are you sure?" } %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<%= link_to "Back to Dashboard", school_admin_dashboard_index_path %>
+

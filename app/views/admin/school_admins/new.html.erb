@@ -1,0 +1,39 @@
+<h1>New School Admin</h1>
+
+<%= form_with model: [:admin, @school_admin], url: admin_school_admins_path, local: true do |f| %>
+  <% if @school_admin.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@school_admin.errors.count, "error") %> prohibited this school admin from being saved:</h2>
+      <ul>
+        <% @school_admin.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :email %>
+    <%= f.email_field :email %>
+  </div>
+
+  <div>
+    <%= f.label :password %>
+    <%= f.password_field :password %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation %>
+    <%= f.password_field :password_confirmation %>
+  </div>
+
+  <div>
+    <%= f.label :school_id, "School" %>
+    <%= f.collection_select :school_id, @schools, :id, :name, { prompt: "Select a school" }, { name: "school_id" } %>
+  </div>
+
+  <%= f.submit "Create School Admin" %>
+<% end %>
+
+<%= link_to "Back", admin_school_admins_path %>
+
