@@ -12,11 +12,20 @@ class EnrollmentPolicy < ApplicationPolicy
 
   # SchoolAdmin can approve enrollments for batches in their school
   def approve?
-    user.school_admin? && record.batch.course.school_id == user.school_id
+    school_admin_owns_batch?
   end
 
   # SchoolAdmin can deny enrollments for batches in their school
   def deny?
-    user.school_admin? && record.batch.course.school_id == user.school_id
+    school_admin_owns_batch?
+  end
+
+  private
+
+  def school_admin_owns_batch?
+    return false unless user.school_admin?
+    return false unless record.respond_to?(:batch)
+
+    record.batch.course.school_id == user.school_id
   end
 end

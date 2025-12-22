@@ -1,11 +1,12 @@
 class CoursePolicy < ApplicationPolicy
   # SchoolAdmin can only manage courses from their school
   def index?
-    user.school_admin? && record.school_id == user.school_id
+    # For class-level authorization, just check if user is school_admin
+    user.school_admin?
   end
 
   def show?
-    user.school_admin? && record.school_id == user.school_id
+    school_admin_owns_course?
   end
 
   def create?
@@ -17,7 +18,7 @@ class CoursePolicy < ApplicationPolicy
   end
 
   def update?
-    user.school_admin? && record.school_id == user.school_id
+    school_admin_owns_course?
   end
 
   def edit?
@@ -25,6 +26,15 @@ class CoursePolicy < ApplicationPolicy
   end
 
   def destroy?
-    user.school_admin? && record.school_id == user.school_id
+    school_admin_owns_course?
+  end
+
+  private
+
+  def school_admin_owns_course?
+    return false unless user.school_admin?
+    return false unless record.respond_to?(:school_id)
+
+    record.school_id == user.school_id
   end
 end

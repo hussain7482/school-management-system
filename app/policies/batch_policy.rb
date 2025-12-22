@@ -1,15 +1,16 @@
 class BatchPolicy < ApplicationPolicy
   # SchoolAdmin can only manage batches from courses in their school
   def index?
-    user.school_admin? && record.course.school_id == user.school_id
+    # For class-level authorization, just check if user is school_admin
+    user.school_admin?
   end
 
   def show?
-    user.school_admin? && record.course.school_id == user.school_id
+    school_admin_owns_course?
   end
 
   def create?
-    user.school_admin? && record.course.school_id == user.school_id
+    school_admin_owns_course?
   end
 
   def new?
@@ -17,7 +18,7 @@ class BatchPolicy < ApplicationPolicy
   end
 
   def update?
-    user.school_admin? && record.course.school_id == user.school_id
+    school_admin_owns_course?
   end
 
   def edit?
@@ -25,11 +26,20 @@ class BatchPolicy < ApplicationPolicy
   end
 
   def destroy?
-    user.school_admin? && record.course.school_id == user.school_id
+    school_admin_owns_course?
   end
 
   # SchoolAdmin can add students to batches in their school
   def add_student?
-    user.school_admin? && record.course.school_id == user.school_id
+    school_admin_owns_course?
+  end
+
+  private
+
+  def school_admin_owns_course?
+    return false unless user.school_admin?
+    return false unless record.respond_to?(:course)
+
+    record.course.school_id == user.school_id
   end
 end

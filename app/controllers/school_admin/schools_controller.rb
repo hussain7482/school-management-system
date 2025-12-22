@@ -1,12 +1,13 @@
 class SchoolAdmin::SchoolsController < ApplicationController
-  before_action :authenticate_user!
   before_action :authorize_school_admin!
   before_action :set_school
 
   def edit
+    authorize @school
   end
 
   def update
+    authorize @school
     if @school.update(school_params)
       redirect_to school_admin_dashboard_index_path, notice: "School information updated successfully"
     else
@@ -15,10 +16,6 @@ class SchoolAdmin::SchoolsController < ApplicationController
   end
 
   private
-
-  def authorize_school_admin!
-    redirect_to root_path unless current_user.school_admin?
-  end
 
   def set_school
     @school = current_user.school

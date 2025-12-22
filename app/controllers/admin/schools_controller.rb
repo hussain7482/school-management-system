@@ -1,9 +1,10 @@
 class Admin::SchoolsController < ApplicationController
+  before_action :authorize_admin!
   before_action :set_school, only: %i[edit update destroy]
 
   def index
-    @schools = School.all
     authorize School
+    @schools = School.order(:name)
   end
 
   def new

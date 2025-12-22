@@ -9,4 +9,6 @@ class Enrollment < ApplicationRecord
   }
 
   validates :batch_id, uniqueness: { scope: :student_id, message: "Student is already enrolled or has a pending request for this batch" }
+
+  scope :for_school, ->(school_id) { joins(batch: :course).where(courses: { school_id: school_id }) }
 end
