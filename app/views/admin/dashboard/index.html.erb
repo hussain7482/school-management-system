@@ -1,12 +1,16 @@
-<h1>Admin Dashboard</h1>
+<div class="bg-white rounded-lg shadow-sm p-6">
+  <h1 class="text-3xl font-bold text-gray-900 mb-4">Admin Dashboard</h1>
+  <p class="text-gray-600 mb-6">Welcome <strong class="text-gray-900"><%= current_user.email %></strong></p>
 
-<p>Welcome <strong><%= current_user.email %></strong></p>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+    <%= link_to admin_schools_path, class: "block p-6 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 transition-colors" do %>
+      <h2 class="text-xl font-semibold text-blue-900 mb-2">Manage Schools</h2>
+      <p class="text-blue-700">Create and manage schools in the system</p>
+    <% end %>
 
-<hr>
-
-<div>
-  <ul>
-    <li><%= link_to "Manage Schools", admin_schools_path %></li>
-    <li><%= link_to "Manage School Admins", admin_school_admins_path %></li>
-  </ul>
+    <%= link_to admin_school_admins_path, class: "block p-6 bg-green-50 hover:bg-green-100 rounded-lg border border-green-200 transition-colors" do %>
+      <h2 class="text-xl font-semibold text-green-900 mb-2">Manage School Admins</h2>
+      <p class="text-green-700">Create and manage school administrators</p>
+    <% end %>
+  </div>
 </div>

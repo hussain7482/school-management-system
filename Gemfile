@@ -42,6 +42,7 @@ gem "image_processing", "~> 1.2"
 
 gem 'devise'
 gem 'pundit'
+gem 'tailwindcss-rails'
 
 
 group :development, :test do

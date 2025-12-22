@@ -1,34 +1,45 @@
-<h1>Classmates - <%= @batch.name %></h1>
-
-<p><strong>Course:</strong> <%= @batch.course.name %></p>
-<p><strong>Start Date:</strong> <%= @batch.start_date.strftime("%B %d, %Y") %></p>
-<p><strong>End Date:</strong> <%= @batch.end_date.strftime("%B %d, %Y") %></p>
-
-<hr>
-
-<h2>My Classmates</h2>
-
-<% if @classmates.any? %>
-  <table>
-    <tr>
-      <th>Student Email</th>
-      <th>Enrolled At</th>
-    </tr>
-    <% @classmates.each do |classmate| %>
-      <tr>
-        <td><%= classmate.email %></td>
-        <td>
-          <% enrollment = @enrollments.find { |e| e.student_id == classmate.id } %>
-          <%= enrollment&.updated_at&.strftime("%B %d, %Y") || "N/A" %>
-        </td>
-      </tr>
-    <% end %>
-  </table>
+<div class="bg-white rounded-lg shadow-sm p-6">
+  <h1 class="text-3xl font-bold text-gray-900 mb-2">Classmates - <%= @batch.name %></h1>
   
-  <p><strong>Total Classmates:</strong> <%= @classmates.count %></p>
-<% else %>
-  <p>You are the only student in this batch.</p>
-<% end %>
+  <div class="text-gray-600 space-y-1 mb-6">
+    <p><strong>Course:</strong> <%= @batch.course.name %></p>
+    <p><strong>Start Date:</strong> <%= @batch.start_date.strftime("%B %d, %Y") %></p>
+    <p><strong>End Date:</strong> <%= @batch.end_date.strftime("%B %d, %Y") %></p>
+  </div>
 
-<%= link_to "Back to Dashboard", student_dashboard_index_path %>
+  <div class="border-t border-gray-200 pt-6">
+    <h2 class="text-2xl font-semibold text-gray-900 mb-4">My Classmates</h2>
 
+    <% if @classmates.any? %>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Student Email</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Enrolled At</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+            <% @classmates.each do |classmate| %>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= classmate.email %></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <% enrollment = @enrollments.find { |e| e.student_id == classmate.id } %>
+                  <%= enrollment&.updated_at&.strftime("%B %d, %Y") || "N/A" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      
+      <p class="mt-4 text-gray-600"><strong>Total Classmates:</strong> <span class="text-gray-900"><%= @classmates.count %></span></p>
+    <% else %>
+      <p class="text-gray-500">You are the only student in this batch.</p>
+    <% end %>
+  </div>
+
+  <div class="mt-6">
+    <%= link_to "Back to Dashboard", student_dashboard_index_path, class: "text-blue-600 hover:text-blue-800" %>
+  </div>
+</div>

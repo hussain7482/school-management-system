@@ -1,24 +1,33 @@
-<h1>Schools</h1>
+<div class="bg-white rounded-lg shadow-sm p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Schools</h1>
+    <%= link_to "New School", new_admin_school_path, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors" %>
+  </div>
 
-<%= link_to "New School", new_admin_school_path %>
-
-<table>
-  <tr>
-    <th>Name</th>
-    <th>Address</th>
-    <th>Actions</th>
-  </tr>
-
-  <% @schools.each do |school| %>
-    <tr>
-      <td><%= school.name %></td>
-      <td><%= school.address %></td>
-      <td>
-        <%= link_to "Edit", edit_admin_school_path(school) %> |
-        <%= link_to "Delete", admin_school_path(school),
-              method: :delete,
-              data: { confirm: "Are you sure?" } %>
-      </td>
-    </tr>
-  <% end %>
-</table>
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Address</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        <% @schools.each do |school| %>
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= school.name %></td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= school.address %></td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+              <%= link_to "Edit", edit_admin_school_path(school), class: "text-blue-600 hover:text-blue-900" %>
+              <span class="text-gray-300">|</span>
+              <%= link_to "Delete", admin_school_path(school),
+                    data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                    class: "text-red-600 hover:text-red-900" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

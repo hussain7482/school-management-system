@@ -1,40 +1,49 @@
-<h1>Student Dashboard</h1>
+<div class="bg-white rounded-lg shadow-sm p-6">
+  <h1 class="text-3xl font-bold text-gray-900 mb-4">Student Dashboard</h1>
+  <p class="text-gray-600 mb-6">Welcome <strong class="text-gray-900"><%= current_user.email %></strong></p>
 
-<p>Welcome <strong><%= current_user.email %></strong></p>
+  <div class="mb-8">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-2xl font-semibold text-gray-900">My Enrollments</h2>
+      <%= link_to "View All Enrollments", student_enrollments_path, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors" %>
+    </div>
+  </div>
 
-<hr>
-
-<div>
-  <h2>My Enrollments</h2>
-  <%= link_to "View All Enrollments", student_enrollments_path %>
-</div>
-
-<hr>
-
-<div>
-  <h2>Available Batches</h2>
-  <% if current_user.school %>
-    <% current_user.school.courses.each do |course| %>
-      <h3><%= course.name %></h3>
-      <ul>
-        <% course.batches.each do |batch| %>
-          <li>
-            <%= batch.name %> 
-            (<%= batch.start_date.strftime("%B %d, %Y") %> - <%= batch.end_date.strftime("%B %d, %Y") %>)
-            <% if current_user.approved_batches.include?(batch) %>
-              <strong>[Enrolled]</strong>
-              <%= link_to "View Classmates", student_classmates_path(batch_id: batch.id) %>
-            <% elsif current_user.enrollments.where(batch: batch).exists? %>
-              <% enrollment = current_user.enrollments.find_by(batch: batch) %>
-              <strong>[<%= enrollment.status.capitalize %>]</strong>
-            <% else %>
-              <%= button_to "Request Enrollment", student_enrollments_path, params: { batch_id: batch.id }, method: :post %>
-            <% end %>
-          </li>
+  <div class="border-t border-gray-200 pt-6">
+    <h2 class="text-2xl font-semibold text-gray-900 mb-6">Available Batches</h2>
+    <% if current_user.school %>
+      <div class="space-y-6">
+        <% current_user.school.courses.each do |course| %>
+          <div class="bg-gray-50 rounded-lg p-4">
+            <h3 class="text-xl font-semibold text-gray-900 mb-4"><%= course.name %></h3>
+            <div class="space-y-3">
+              <% course.batches.each do |batch| %>
+                <div class="bg-white p-4 rounded-lg border border-gray-200 flex justify-between items-center">
+                  <div>
+                    <p class="font-medium text-gray-900"><%= batch.name %></p>
+                    <p class="text-sm text-gray-500"><%= batch.start_date.strftime("%B %d, %Y") %> - <%= batch.end_date.strftime("%B %d, %Y") %></p>
+                  </div>
+                  <div>
+                    <% if current_user.approved_batches.include?(batch) %>
+                      <span class="inline-block px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium mr-2">Enrolled</span>
+                      <%= link_to "View Classmates", student_classmates_path(batch_id: batch.id), class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm" %>
+                    <% elsif current_user.enrollments.where(batch: batch).exists? %>
+                      <% enrollment = current_user.enrollments.find_by(batch: batch) %>
+                      <span class="inline-block px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-medium">
+                        <%= enrollment.status.capitalize %>
+                      </span>
+                    <% else %>
+                      <%= button_to "Request Enrollment", student_enrollments_path, params: { batch_id: batch.id }, method: :post, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm" %>
+                    <% end %>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </div>
         <% end %>
-      </ul>
+      </div>
+    <% else %>
+      <p class="text-gray-500">You are not assigned to a school.</p>
     <% end %>
-  <% else %>
-    <p>You are not assigned to a school.</p>
-  <% end %>
+  </div>
 </div>

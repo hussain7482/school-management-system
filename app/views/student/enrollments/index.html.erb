@@ -1,28 +1,46 @@
-<h1>My Enrollments</h1>
+<div class="bg-white rounded-lg shadow-sm p-6">
+  <h1 class="text-3xl font-bold text-gray-900 mb-6">My Enrollments</h1>
 
-<table>
-  <tr>
-    <th>Course</th>
-    <th>Batch</th>
-    <th>Status</th>
-    <th>Requested At</th>
-    <th>Actions</th>
-  </tr>
-
-  <% @enrollments.each do |enrollment| %>
-    <tr>
-      <td><%= enrollment.batch.course.name %></td>
-      <td><%= enrollment.batch.name %></td>
-      <td><%= enrollment.status.capitalize %></td>
-      <td><%= enrollment.created_at.strftime("%B %d, %Y") %></td>
-      <td>
-        <% if enrollment.approved? %>
-          <%= link_to "View Classmates", student_classmates_path(batch_id: enrollment.batch.id) %>
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Course</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Batch</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Requested At</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        <% @enrollments.each do |enrollment| %>
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= enrollment.batch.course.name %></td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= enrollment.batch.name %></td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <% status_class = case enrollment.status
+                   when 'approved' then 'bg-green-100 text-green-800'
+                   when 'pending' then 'bg-yellow-100 text-yellow-800'
+                   when 'denied' then 'bg-red-100 text-red-800'
+                   else 'bg-gray-100 text-gray-800'
+                 end %>
+              <span class="inline-block px-3 py-1 rounded-full text-sm font-medium <%= status_class %>">
+                <%= enrollment.status.capitalize %>
+              </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= enrollment.created_at.strftime("%B %d, %Y") %></td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <% if enrollment.approved? %>
+                <%= link_to "View Classmates", student_classmates_path(batch_id: enrollment.batch.id), class: "text-blue-600 hover:text-blue-900" %>
+              <% end %>
+            </td>
+          </tr>
         <% end %>
-      </td>
-    </tr>
-  <% end %>
-</table>
+      </tbody>
+    </table>
+  </div>
 
-<%= link_to "Back to Dashboard", student_dashboard_index_path %>
-
+  <div class="mt-6">
+    <%= link_to "Back to Dashboard", student_dashboard_index_path, class: "text-blue-600 hover:text-blue-800" %>
+  </div>
+</div>

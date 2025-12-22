@@ -1,22 +1,31 @@
-<h1>School Admins</h1>
+<div class="bg-white rounded-lg shadow-sm p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">School Admins</h1>
+    <%= link_to "New School Admin", new_admin_school_admin_path, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors" %>
+  </div>
 
-<%= link_to "New School Admin", new_admin_school_admin_path %>
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">School</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Created At</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        <% @school_admins.each do |admin| %>
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= admin.email %></td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= admin.school&.name || "N/A" %></td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= admin.created_at.strftime("%B %d, %Y") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 
-<table>
-  <tr>
-    <th>Email</th>
-    <th>School</th>
-    <th>Created At</th>
-  </tr>
-
-  <% @school_admins.each do |admin| %>
-    <tr>
-      <td><%= admin.email %></td>
-      <td><%= admin.school&.name || "N/A" %></td>
-      <td><%= admin.created_at.strftime("%B %d, %Y") %></td>
-    </tr>
-  <% end %>
-</table>
-
-<%= link_to "Back to Dashboard", admin_dashboard_index_path %>
-
+  <div class="mt-6">
+    <%= link_to "Back to Dashboard", admin_dashboard_index_path, class: "text-blue-600 hover:text-blue-800" %>
+  </div>
+</div>

@@ -1,39 +1,41 @@
-<h1>New School Admin</h1>
+<div class="bg-white rounded-lg shadow-sm p-6 max-w-2xl">
+  <h1 class="text-3xl font-bold text-gray-900 mb-6">New School Admin</h1>
 
-<%= form_with model: [:admin, @school_admin], url: admin_school_admins_path, local: true do |f| %>
-  <% if @school_admin.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(@school_admin.errors.count, "error") %> prohibited this school admin from being saved:</h2>
-      <ul>
-        <% @school_admin.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
+  <%= form_with model: [:admin, @school_admin], url: admin_school_admins_path, local: true, class: "space-y-6" do |f| %>
+    <% if @school_admin.errors.any? %>
+      <div class="p-4 bg-red-50 border border-red-200 rounded-lg">
+        <h2 class="font-semibold text-red-800 mb-2"><%= pluralize(@school_admin.errors.count, "error") %> prohibited this school admin from being saved:</h2>
+        <ul class="list-disc list-inside text-red-700">
+          <% @school_admin.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= f.label :email, class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= f.email_field :email, class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+    </div>
+
+    <div>
+      <%= f.label :password, class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= f.password_field :password, class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+    </div>
+
+    <div>
+      <%= f.label :password_confirmation, class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= f.password_field :password_confirmation, class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+    </div>
+
+    <div>
+      <%= f.label :school_id, "School", class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= f.collection_select :school_id, @schools, :id, :name, { prompt: "Select a school" }, { name: "school_id", class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" } %>
+    </div>
+
+    <div class="flex space-x-4">
+      <%= f.submit "Create School Admin", class: "px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer" %>
+      <%= link_to "Cancel", admin_school_admins_path, class: "px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors" %>
     </div>
   <% end %>
-
-  <div>
-    <%= f.label :email %>
-    <%= f.email_field :email %>
-  </div>
-
-  <div>
-    <%= f.label :password %>
-    <%= f.password_field :password %>
-  </div>
-
-  <div>
-    <%= f.label :password_confirmation %>
-    <%= f.password_field :password_confirmation %>
-  </div>
-
-  <div>
-    <%= f.label :school_id, "School" %>
-    <%= f.collection_select :school_id, @schools, :id, :name, { prompt: "Select a school" }, { name: "school_id" } %>
-  </div>
-
-  <%= f.submit "Create School Admin" %>
-<% end %>
-
-<%= link_to "Back", admin_school_admins_path %>
-
+</div>

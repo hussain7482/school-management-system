@@ -1,30 +1,41 @@
-<h1>Courses</h1>
+<div class="bg-white rounded-lg shadow-sm p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Courses</h1>
+    <%= link_to "New Course", new_school_admin_course_path, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors" %>
+  </div>
 
-<%= link_to "New Course", new_school_admin_course_path %>
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Batches</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        <% @courses.each do |course| %>
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= course.name %></td>
+            <td class="px-6 py-4 text-sm text-gray-500"><%= truncate(course.description, length: 50) %></td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= course.batches.count %></td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+              <%= link_to "Show", school_admin_course_path(course), class: "text-blue-600 hover:text-blue-900" %>
+              <span class="text-gray-300">|</span>
+              <%= link_to "Edit", edit_school_admin_course_path(course), class: "text-blue-600 hover:text-blue-900" %>
+              <span class="text-gray-300">|</span>
+              <%= link_to "Delete", school_admin_course_path(course),
+                    data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                    class: "text-red-600 hover:text-red-900" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 
-<table>
-  <tr>
-    <th>Name</th>
-    <th>Description</th>
-    <th>Batches</th>
-    <th>Actions</th>
-  </tr>
-
-  <% @courses.each do |course| %>
-    <tr>
-      <td><%= course.name %></td>
-      <td><%= truncate(course.description, length: 50) %></td>
-      <td><%= course.batches.count %></td>
-      <td>
-        <%= link_to "Show", school_admin_course_path(course) %> |
-        <%= link_to "Edit", edit_school_admin_course_path(course) %> |
-        <%= link_to "Delete", school_admin_course_path(course),
-              method: :delete,
-              data: { confirm: "Are you sure?" } %>
-      </td>
-    </tr>
-  <% end %>
-</table>
-
-<%= link_to "Back to Dashboard", school_admin_dashboard_index_path %>
-
+  <div class="mt-6">
+    <%= link_to "Back to Dashboard", school_admin_dashboard_index_path, class: "text-blue-600 hover:text-blue-800" %>
+  </div>
+</div>

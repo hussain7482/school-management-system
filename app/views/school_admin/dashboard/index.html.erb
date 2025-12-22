@@ -1,27 +1,42 @@
-<h1>School Admin Dashboard</h1>
+<div class="bg-white rounded-lg shadow-sm p-6">
+  <h1 class="text-3xl font-bold text-gray-900 mb-4">School Admin Dashboard</h1>
+  <p class="text-gray-600 mb-2">Welcome <strong class="text-gray-900"><%= current_user.email %></strong></p>
+  <p class="text-gray-600 mb-6">School: <strong class="text-gray-900"><%= @school.name %></strong></p>
 
-<p>Welcome <strong><%= current_user.email %></strong></p>
-<p>School: <strong><%= @school.name %></strong></p>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+      <h3 class="text-sm font-medium text-blue-600 uppercase tracking-wide mb-2">Courses</h3>
+      <p class="text-3xl font-bold text-blue-900"><%= @courses_count %></p>
+    </div>
+    <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+      <h3 class="text-sm font-medium text-green-600 uppercase tracking-wide mb-2">Batches</h3>
+      <p class="text-3xl font-bold text-green-900"><%= @batches_count %></p>
+    </div>
+    <div class="bg-purple-50 p-6 rounded-lg border border-purple-200">
+      <h3 class="text-sm font-medium text-purple-600 uppercase tracking-wide mb-2">Students</h3>
+      <p class="text-3xl font-bold text-purple-900"><%= @students_count %></p>
+    </div>
+    <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-200">
+      <h3 class="text-sm font-medium text-yellow-600 uppercase tracking-wide mb-2">Pending Enrollments</h3>
+      <p class="text-3xl font-bold text-yellow-900"><%= @pending_enrollments_count %></p>
+    </div>
+  </div>
 
-<hr>
-
-<div>
-  <h2>Statistics</h2>
-  <ul>
-    <li>Courses: <strong><%= @courses_count %></strong></li>
-    <li>Batches: <strong><%= @batches_count %></strong></li>
-    <li>Students: <strong><%= @students_count %></strong></li>
-    <li>Pending Enrollments: <strong><%= @pending_enrollments_count %></strong></li>
-  </ul>
-</div>
-
-<hr>
-
-<div>
-  <h2>Quick Actions</h2>
-  <ul>
-    <li><%= link_to "Manage Courses", school_admin_courses_path %></li>
-    <li><%= link_to "Manage Enrollments", school_admin_enrollments_path %></li>
-    <li><%= link_to "Update School Information", edit_school_admin_school_path %></li>
-  </ul>
+  <div class="border-t border-gray-200 pt-6">
+    <h2 class="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <%= link_to school_admin_courses_path, class: "block p-4 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 transition-colors" do %>
+        <h3 class="font-semibold text-blue-900 mb-1">Manage Courses</h3>
+        <p class="text-sm text-blue-700">Create and manage courses</p>
+      <% end %>
+      <%= link_to school_admin_enrollments_path, class: "block p-4 bg-green-50 hover:bg-green-100 rounded-lg border border-green-200 transition-colors" do %>
+        <h3 class="font-semibold text-green-900 mb-1">Manage Enrollments</h3>
+        <p class="text-sm text-green-700">Approve or deny enrollment requests</p>
+      <% end %>
+      <%= link_to edit_school_admin_school_path, class: "block p-4 bg-purple-50 hover:bg-purple-100 rounded-lg border border-purple-200 transition-colors" do %>
+        <h3 class="font-semibold text-purple-900 mb-1">Update School Information</h3>
+        <p class="text-sm text-purple-700">Edit school details</p>
+      <% end %>
+    </div>
+  </div>
 </div>
