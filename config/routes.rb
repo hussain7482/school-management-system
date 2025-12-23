@@ -42,4 +42,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "admin/dashboard#index"
+
+  # Catch all unmatched routes and show 404 page
+  match "*path", to: "errors#not_found", via: :all
 end
